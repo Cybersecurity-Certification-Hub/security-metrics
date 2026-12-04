@@ -10,10 +10,12 @@ This repository contains the *CertGraph* ontology, which is described in OWL and
 Our ontology follows a clear versioning strategy to ensure transparency and ease of use for users. The versioning strategy is based on the following principles:
 
 * **Major Releases** Major releases are introduced when a breaking change occurs that makes the ontology incompatible with previous versions.
-  * When a major release is made, the ontology is copied into a new folder named after the version (e.g., v2, v3).
-  * Additionally, a Git tag is created for the new major release to provide a clear reference point for users.
-* **Regular Releases** Periodic releases are made within the current major version to capture the latest stable state of the ontology. These releases serve as fixed snapshots of ongoing development.
+  * When a major release is made, the ontology is copied into a new folder named after the major version (e.g., `v1`, `v2`, `v3`).
+  * Additionally, a Git tag in the form `vX.0.0` is created for the new major release to provide a clear reference point for users (e.g., `v2.0.0`).
+* **Regular Releases** Periodic releases are made within the current major version to capture the latest stable state of the ontology. These releases serve as fixed snapshots of ongoing development and are tagged as `vX.Y.Z` (e.g., `v2.0.1`, `v2.1.0`).
 * **No Minor Updates** Minor updates are not versioned separately. All updates are either part of regular releases within the current major version or introduced as part of the next major release if they include breaking changes.
+
+The current major version is **v2**. Previous versions are retained in their respective folders (e.g., `v1`) but are no longer built by the CI.
 
 This strategy ensures that users can rely on stable, tagged releases while maintaining access to previous, incompatible versions through separate folders.
 
