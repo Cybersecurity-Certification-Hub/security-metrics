@@ -35,26 +35,26 @@ jobs:
       - name: Clean up catalog and core files
         run: |
           # Remove core/evidence.owx from catalog file. We do not need the evidence object in the merged ontology, that would lead to an error in the proto file generation.
-          sed -i '/uri="core\/evidence\.owx"/d' ontology/v1/catalog-v001.xml
+          sed -i '/uri="core\/evidence\.owx"/d' ontology/v2/catalog-v001.xml
 
           # Remove the import statement for evidence from core.owx
-          sed -i '/<Import>https:\/\/ontology.cybersecuritycertcluster.eu\/core\/evidence<\/Import>/d' ontology/v1/core.owx
+          sed -i '/<Import>https:\/\/ontology.cybersecuritycertcluster.eu\/core\/evidence<\/Import>/d' ontology/v2/core.owx
           
       - name: Merge owx files
         uses: docker://eclipse-temurin
         with:
             args: java -jar robot.jar --verbose merge 
-                --catalog ontology/v1/catalog-v001.xml
-                --input ontology/v1/ontology.owx 
-                --output ontology/v1/ontology-merged.owx
+                --catalog ontology/v2/catalog-v001.xml
+                --input ontology/v2/ontology.owx 
+                --output ontology/v2/ontology-merged.owx
         
       - name: Generate proto file for ontology
         run: |
           go install github.com/oxisto/owl2proto/cmd/owl2proto@latest
           $HOME/go/bin/owl2proto generate-proto \
-          --root-resource-name=/classes/Resource ontology/v1/ontology-merged.owx \
+          --root-resource-name=/classes/Resource ontology/v2/ontology-merged.owx \
           --header-file=ontology/csc_hub_header.proto \
-          --output-path=ontology/v1/ontology.proto \
+          --output-path=ontology/v2/ontology.proto \
           --full-semantic-mode=false \
           --deterministic-field-numbers=true
           
@@ -62,12 +62,12 @@ jobs:
         run: |       
           mkdir -p buf/validate
           curl -L https://raw.githubusercontent.com/bufbuild/protovalidate/refs/heads/main/proto/protovalidate/buf/validate/validate.proto -o buf/validate/validate.proto
-          buf lint --path ontology/v1/ontology.proto --error-format github-actions --config '{"version":"v1","lint":{"use":["STANDARD"],"except":["PACKAGE_DIRECTORY_MATCH"]}}'
+          buf lint --path ontology/v2/ontology.proto --error-format github-actions --config '{"version":"v1","lint":{"use":["STANDARD"],"except":["PACKAGE_DIRECTORY_MATCH"]}}'
       - name: Commit, push and create PR
         run: |
           BRANCH_NAME="auto-update-${{ github.run_id }}-${{ github.run_attempt }}"
           git checkout -b $BRANCH_NAME
-          git add ontology/v1/ontology-merged.owx ontology/v1/ontology.proto
+          git add ontology/v2/ontology-merged.owx ontology/v2/ontology.proto
           if git diff --staged --quiet; then
             echo "No changes – no PR needed."
             exit 0
