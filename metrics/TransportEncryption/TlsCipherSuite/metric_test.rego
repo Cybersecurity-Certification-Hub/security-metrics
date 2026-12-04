@@ -50,7 +50,7 @@ test_not_compliant_when_no_cipher_suite_is_allowed if {
 }
 
 test_not_applicable_when_cipher_suite_is_missing if {
-	fixture := {"transportEncryption": {"dhGroup": "2048"}}
+	fixture := {"transportEncryption": {}}
 	not applicable with input as fixture
 }
 
