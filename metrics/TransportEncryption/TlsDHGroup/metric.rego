@@ -16,18 +16,32 @@ transport_encryptions contains enc if {
 	is_object(enc)
 }
 
-# Checks if at least one dhGroup element is available
-applicable if {
+# Collects all dhGroup arrays discovered across all cipherSuites of all
+# transportEncryption objects.
+dh_group_arrays := [
+	dh_group |
 	some enc in transport_encryptions
-	dh_group := object.get(enc, "dhGroup", null)
-	dh_group != null
+	is_array(enc.cipherSuites)
+	some cipher_suite in enc.cipherSuites
+	is_object(cipher_suite)
+	is_array(cipher_suite.dhGroup)
+	dh_group := cipher_suite.dhGroup
+]
+
+# At least one dhGroup array must be present for the metric to be applicable.
+applicable if {
+	count(dh_group_arrays) > 0
+
+	# Every collected dhGroup array must be non-empty.
+	every dh_group in dh_group_arrays {
+		count(dh_group) > 0
+	}
 }
 
+# Creates one comparison result per discovered dhGroup array.
 results := [
-comparison_result("transportEncryption.dhGroup", dh_group) |
-	some enc in transport_encryptions
-	dh_group := object.get(enc, "dhGroup", null)
-	dh_group != null
+	comparison_result("transportEncryption.cipherSuites.dhGroup", dh_group) |
+	some dh_group in dh_group_arrays
 ]
 
 compliant if {
