@@ -9,4 +9,4 @@ comments: The L3 Firewall provides network-layer security by controlling traffic
 configuration:
   p1:
     operator: "allIn"
-    targetValue: [22, 80]
+    targetValue: ["22", "80"]
