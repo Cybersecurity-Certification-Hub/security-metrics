@@ -662,7 +662,7 @@
         <Class abbreviatedIRI="cl:Function"/>
         <DataSomeValuesFrom>
             <DataProperty abbreviatedIRI="cl:runtimeVersion"/>
-            <Datatype abbreviatedIRI="xsd:string"/>
+            <Datatype abbreviatedIRI="xsd:float"/>
         </DataSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>
@@ -2195,11 +2195,6 @@ name = metadata.name</Literal>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <AbbreviatedIRI>cl:runtimeLanguage</AbbreviatedIRI>
         <Literal>runtimeLanguage</Literal>
-    </AnnotationAssertion>
-    <AnnotationAssertion>
-        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <AbbreviatedIRI>cl:runtimeVersion</AbbreviatedIRI>
-        <Literal>runtimeVersion</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
