@@ -1838,7 +1838,7 @@ message Function {
 	// The raw field contains the raw information that is used to fill in the fields of the ontology.
 	optional string raw = 1531;
 	optional string runtime_language = 7048;
-	optional string runtime_version = 16017;
+	optional float runtime_version = 16017;
 	ChangeAndConfigurationManagement change_and_configuration_management = 2041;
 	EncryptionInUse encryption_in_use = 9821;
 	GeoLocation geo_location = 5466;
