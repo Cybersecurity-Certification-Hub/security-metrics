@@ -15,8 +15,7 @@ applicable if {
 }
 
 compliant if {
-	some r in results
-	r.success
+	all_compliant(results)
 }
 
 results := [comparison_result("backups.enabled", b.enabled) | b := storage.backups[_]]

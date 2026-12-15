@@ -17,8 +17,7 @@ applicable if {
 }
 
 compliant if {
-	some r in results
-	r.success
+	all_compliant(results)
 }
 
 results := [comparison_result(sprintf("atRestEncryption.%s.enabled", [k]), e.enabled) | some k; e := enc[k]]
