@@ -25,7 +25,7 @@ applicable if {
 
 # Creates one comparison result for every discovered enforced value.
 results := [
-comparison_result("transportEncryption.enforced", enforced) |
+comparison_result("*.transportEncryption.enforced", enforced) |
 	some enc in transport_encryptions
 	enforced := object.get(enc, "enforced", null)
 	is_boolean(enforced)

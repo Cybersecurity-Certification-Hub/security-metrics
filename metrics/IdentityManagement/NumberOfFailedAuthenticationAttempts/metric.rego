@@ -26,7 +26,7 @@ applicable if {
 
 # Creates one comparison result for every discovered value.
 results := [
-comparison_result("authenticity.failedAuthenticationAttempts", attempt) |
+comparison_result("*.authenticity.failedAuthenticationAttempts", attempt) |
 	some attempt in failed_authentication_attempts_field
 ]
 

@@ -40,7 +40,7 @@ applicable if {
 
 # Creates one comparison result per discovered dhGroup array.
 results := [
-	comparison_result("transportEncryption.cipherSuites.dhGroup", dh_group) |
+	comparison_result("*.transportEncryption.cipherSuites.dhGroup", dh_group) |
 	some dh_group in dh_group_arrays
 ]
 

@@ -25,7 +25,7 @@ applicable if {
 
 # Creates one comparison result for every discovered tlsSignatureAlgorithm value.
 results := [
-comparison_result("transportEncryption.tlsSignatureAlgorithm", signature_algorithm) |
+comparison_result("*.transportEncryption.tlsSignatureAlgorithm", signature_algorithm) |
 	some enc in transport_encryptions
 	signature_algorithm := object.get(enc, "tlsSignatureAlgorithm", null)
 	is_string(signature_algorithm)

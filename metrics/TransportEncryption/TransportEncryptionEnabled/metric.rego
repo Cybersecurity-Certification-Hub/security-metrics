@@ -25,7 +25,7 @@ applicable if {
 
 # Creates one comparison result for every discovered enabled value.
 results := [
-comparison_result("transportEncryption.enabled", enabled) |
+comparison_result("*.transportEncryption.enabled", enabled) |
 	some enc in transport_encryptions
 	enabled := object.get(enc, "enabled", null)
 	is_boolean(enabled)

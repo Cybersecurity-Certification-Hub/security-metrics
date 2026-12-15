@@ -25,7 +25,7 @@ applicable if {
 
 # Creates one comparison result for every discovered protocol value.
 results := [
-comparison_result("transportEncryption.protocol", protocol) |
+comparison_result("*.transportEncryption.protocol", protocol) |
 	some enc in transport_encryptions
 	protocol := object.get(enc, "protocol", null)
 	is_string(protocol)

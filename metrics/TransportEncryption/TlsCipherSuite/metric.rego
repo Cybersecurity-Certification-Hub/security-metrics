@@ -188,7 +188,7 @@ normalized_cipher_suite_arrays := [
 # Creates one comparison result for each discovered cipherSuites array.
 results := [
 	comparison_result(
-		"transportEncryption.cipherSuites",
+		"*.transportEncryption.cipherSuites",
 		normalized_cipher_suites,
 	) |
 	some normalized_cipher_suites in normalized_cipher_suite_arrays
