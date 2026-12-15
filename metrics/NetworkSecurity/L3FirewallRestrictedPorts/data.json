@@ -1,4 +1,4 @@
 {
     "operator" : "allIn",
-    "target_value" : [22, 80]
+    "target_value" : ["22", "80"]
 }
