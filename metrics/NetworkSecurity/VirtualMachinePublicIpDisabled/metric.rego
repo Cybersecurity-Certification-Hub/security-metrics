@@ -11,7 +11,7 @@ default compliant := false
 
 applicable if {
 	"VirtualMachine" in vm.type
-	is_boolean(vm.internetAccessibleEndpoint)
+	"internetAccessibleEndpoint" in object.keys(vm)
 }
 
 compliant if {

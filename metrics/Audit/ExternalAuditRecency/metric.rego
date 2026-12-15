@@ -11,7 +11,6 @@ default compliant := false
 
 applicable if {
 	"daysSinceLastAudit" in object.keys(complianceAuditIntervalPolicy)
-	is_number(complianceAuditIntervalPolicy.daysSinceLastAudit)
 	"PolicyDocument" in input.type
 }
 

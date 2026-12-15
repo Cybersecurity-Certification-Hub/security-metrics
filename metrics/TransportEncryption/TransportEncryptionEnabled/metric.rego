@@ -16,11 +16,11 @@ transport_encryptions contains enc if {
 	is_object(enc)
 }
 
-# The metric is applicable when at least one boolean enabled value exists.
+# The metric is applicable when at least one enabled value exists.
 applicable if {
 	some enc in transport_encryptions
 	enabled := object.get(enc, "enabled", null)
-	is_boolean(enabled)
+	enabled != null
 }
 
 # Creates one comparison result for every discovered enabled value.
@@ -28,7 +28,7 @@ results := [
 comparison_result("*.transportEncryption.enabled", enabled) |
 	some enc in transport_encryptions
 	enabled := object.get(enc, "enabled", null)
-	is_boolean(enabled)
+	enabled != null
 ]
 
 compliant if {

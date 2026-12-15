@@ -16,7 +16,6 @@ attempt |
 	count(path) > 0
 	path[count(path) - 1] == "failedAuthenticationAttempts"
 	"authenticity" in path
-	is_number(attempt)
 ]
 
 # The metric is applicable when at least one matching value exists.

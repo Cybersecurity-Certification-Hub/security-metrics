@@ -11,7 +11,6 @@ default compliant := false
 
 applicable if {
 	"intervalMonths" in object.keys(securityPolicyReview)
-	is_number(securityPolicyReview.intervalMonths)
 	"PolicyDocument" in input.type
 }
 
