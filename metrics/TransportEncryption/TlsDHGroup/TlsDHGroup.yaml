@@ -9,4 +9,4 @@ comments: Using secure Diffie-Hellman groups (e.g., 2048 bits or higher) ensures
 configuration:
   p1:
     operator: "allIn"
-    targetValue: [2048, 3072, 4096]
+    targetValue: ["2048", "3072", "4096"]

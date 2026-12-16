@@ -1,9 +1,11 @@
 package cch.metrics.tls_cipher_suite
 
+import data.cch.all_compliant
 import data.cch.comparison_result
 import rego.v1
 
 default applicable := false
+
 default compliant := false
 
 # Finds all transportEncryption objects at any nesting level.
@@ -26,7 +28,7 @@ applicable if {
 }
 
 compliant if {
-	# At least one comparison result must exist.
+	# Prevents an empty results array from being considered compliant.
 	count(results) > 0
 
 	# Empty cipherSuites arrays are not compliant.
@@ -35,9 +37,7 @@ compliant if {
 	}
 
 	# Every comparison result must be successful.
-	every result in results {
-		result.success
-	}
+	all_compliant(results)
 }
 
 # Stores normalized components for each cipher suite.
@@ -188,7 +188,7 @@ normalized_cipher_suite_arrays := [
 # Creates one comparison result for each discovered cipherSuites array.
 results := [
 	comparison_result(
-		"transportEncryption.cipherSuites",
+		"*.transportEncryption.cipherSuites",
 		normalized_cipher_suites,
 	) |
 	some normalized_cipher_suites in normalized_cipher_suite_arrays

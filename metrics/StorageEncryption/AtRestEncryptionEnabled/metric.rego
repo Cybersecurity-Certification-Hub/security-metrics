@@ -1,5 +1,6 @@
 package cch.metrics.at_rest_encryption_enabled
 
+import data.cch.all_compliant
 import data.cch.comparison_result
 import rego.v1
 
@@ -17,8 +18,7 @@ applicable if {
 }
 
 compliant if {
-	some r in results
-	r.success
+	all_compliant(results)
 }
 
 results := [comparison_result(sprintf("atRestEncryption.%s.enabled", [k]), e.enabled) | some k; e := enc[k]]

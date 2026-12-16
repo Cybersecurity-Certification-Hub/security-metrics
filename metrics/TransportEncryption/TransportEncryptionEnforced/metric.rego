@@ -1,9 +1,11 @@
 package cch.metrics.transport_encryption_enforced
 
+import data.cch.all_compliant
 import data.cch.comparison_result
 import rego.v1
 
 default applicable := false
+
 default compliant := false
 
 # Finds transportEncryption directly under input or at any nesting level.
@@ -14,19 +16,19 @@ transport_encryptions contains enc if {
 	is_object(enc)
 }
 
-# The metric is applicable when at least one boolean enforced value exists.
+# The metric is applicable when at least one enforced value exists.
 applicable if {
 	some enc in transport_encryptions
 	enforced := object.get(enc, "enforced", null)
-	is_boolean(enforced)
+	enforced != null
 }
 
 # Creates one comparison result for every discovered enforced value.
 results := [
-	comparison_result("transportEncryption.enforced", enforced) |
+comparison_result("*.transportEncryption.enforced", enforced) |
 	some enc in transport_encryptions
 	enforced := object.get(enc, "enforced", null)
-	is_boolean(enforced)
+	enforced != null
 ]
 
 compliant if {
@@ -34,7 +36,5 @@ compliant if {
 	count(results) > 0
 
 	# All discovered enforced values must satisfy the comparison.
-	every result in results {
-		result.success
-	}
+	all_compliant(results)
 }

@@ -3427,7 +3427,7 @@
         <Class IRI="/classes/Function"/>
         <DataSomeValuesFrom>
             <DataProperty IRI="/classes/runtimeVersion"/>
-            <Datatype abbreviatedIRI="xsd:string"/>
+            <Datatype abbreviatedIRI="xsd:float"/>
         </DataSomeValuesFrom>
     </SubClassOf>
     <SubClassOf>

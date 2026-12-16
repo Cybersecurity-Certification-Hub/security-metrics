@@ -1,9 +1,11 @@
 package cch.metrics.transport_encryption_protocol_version
 
+import data.cch.all_compliant
 import data.cch.comparison_result
 import rego.v1
 
 default applicable := false
+
 default compliant := false
 
 # Finds transportEncryption directly under input or at any nesting level.
@@ -18,15 +20,15 @@ transport_encryptions contains enc if {
 applicable if {
 	some enc in transport_encryptions
 	protocol_version := object.get(enc, "protocolVersion", null)
-	is_number(protocol_version)
+	protocol_version != null
 }
 
 # Creates one comparison result for every discovered protocolVersion value.
 results := [
-	comparison_result("transportEncryption.protocolVersion", protocol_version) |
+comparison_result("*.transportEncryption.protocolVersion", protocol_version) |
 	some enc in transport_encryptions
 	protocol_version := object.get(enc, "protocolVersion", null)
-	is_number(protocol_version)
+	protocol_version != null
 ]
 
 compliant if {
@@ -34,7 +36,5 @@ compliant if {
 	count(results) > 0
 
 	# All discovered protocolVersion values must satisfy the comparison.
-	every result in results {
-		result.success
-	}
+	all_compliant(results)
 }

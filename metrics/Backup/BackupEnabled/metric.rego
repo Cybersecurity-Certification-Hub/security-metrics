@@ -1,5 +1,6 @@
 package cch.metrics.backup_enabled
 
+import data.cch.all_compliant
 import data.cch.comparison_result
 import rego.v1
 import input as storage
@@ -15,8 +16,7 @@ applicable if {
 }
 
 compliant if {
-	some r in results
-	r.success
+	all_compliant(results)
 }
 
 results := [comparison_result("backups.enabled", b.enabled) | b := storage.backups[_]]
